@@ -1,0 +1,27 @@
+[
+  {
+    "id": "player",
+    "name": "Você",
+    "avatar": "/avatars/player.jfif"
+  },
+  {
+    "id": "alice",
+    "name": "Alice",
+    "avatar": "/avatars/alice.jfif"
+  },
+  {
+    "id": "bob",
+    "name": "Bob",
+    "avatar": "/avatars/bob.jfif"
+  },
+  {
+    "id": "diana",
+    "name": "Diana",
+    "avatar": "/avatars/diana.jfif"
+  },
+  {
+    "id": "mike",
+    "name": "Mike",
+    "avatar": "/avatars/mike.jfif"
+  }
+]

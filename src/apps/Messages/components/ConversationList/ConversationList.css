@@ -1,0 +1,31 @@
+.conversation-list-item {
+  all: unset;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  cursor: pointer;
+  transition: background .15s;
+}
+
+.conversation-list-item:hover {
+  background: #2b2b2b;
+}
+
+.conversation-list-item.selected {
+  background: #333;
+}
+
+
+.conversation-list {
+  width: 320px;
+
+  display: flex;
+  flex-direction: column;
+
+  background: #202020;
+  border-right: 1px solid #363636;
+
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+}

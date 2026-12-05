@@ -1,0 +1,32 @@
+.messages-app {
+  display: flex;
+  flex: 1;
+  height: 100%;
+  min-height: 0;
+  background: #1f1f1f;
+}
+
+.scrollable {
+  scrollbar-width: thin;
+  scrollbar-color: #4f4f4f transparent;
+}
+
+.scrollable::-webkit-scrollbar {
+  width: 8px;
+}
+
+.scrollable::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollable::-webkit-scrollbar-thumb {
+  background: #4f4f4f;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+.scrollable::-webkit-scrollbar-thumb:hover {
+  background: #666;
+  background-clip: content-box;
+}

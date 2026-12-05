@@ -1,0 +1,35 @@
+.content {
+  flex: 1;
+
+  overflow: hidden;
+
+  display: flex;
+  flex-direction: column;
+}
+
+.content strong {
+  color: white;
+
+  margin-bottom: 4px;
+}
+
+.content span {
+  color: #9d9d9d;
+
+  white-space: nowrap;
+
+  overflow: hidden;
+
+  text-overflow: ellipsis;
+}
+
+.conversation-avatar {
+  width: 52px;
+  height: 52px;
+
+  border-radius: 50%;
+
+  object-fit: cover;
+
+  flex-shrink: 0;
+}

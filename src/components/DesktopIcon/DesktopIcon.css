@@ -1,0 +1,34 @@
+.desktop-icon {
+  width: 72px;
+
+  background: transparent;
+  border: none;
+
+  color: white;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+
+  cursor: pointer;
+}
+
+.desktop-icon-image {
+  width: 48px;
+  height: 48px;
+
+  border-radius: 8px;
+
+  background: rgba(255,255,255,.15);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  font-size: 24px;
+}
+
+.desktop-icon:hover {
+  background: rgba(255,255,255,.08);
+}
