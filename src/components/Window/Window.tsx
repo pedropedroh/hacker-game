@@ -1,7 +1,7 @@
 import { Rnd } from "react-rnd";
 import type { DesktopWindow } from "../../engine/window/types";
 import { useWindowStore } from "../../engine/window/windowStore";
-import "./Window.css";
+import { WindowShell } from "./WindowShell";
 
 interface Props {
   window: DesktopWindow;
@@ -47,17 +47,9 @@ export function Window({ window, title, children }: Props) {
         zIndex: window.zIndex,
       }}
     >
-      <div className="window-shell">
-        <header className="window-header">
-          <span className="window-title">{title}</span>
-
-          <button className="window-close" onClick={() => close(window.id)}>
-            ✕
-          </button>
-        </header>
-
-        <main className="window-content">{children}</main>
-      </div>
+      <WindowShell title={title} onClose={() => close(window.id)}>
+        {children}
+      </WindowShell>
     </Rnd>
   );
 }

@@ -9,6 +9,8 @@ interface Props {
   selected: boolean;
 
   onClick(): void;
+  disabled?: boolean;
+  unread?: boolean;
 }
 
 export function ConversationListItem({
@@ -16,6 +18,8 @@ export function ConversationListItem({
   conversation,
   selected,
   onClick,
+  disabled,
+  unread,
 }: Props) {
   const lastMessage = conversation.messages.at(-1);
 
@@ -23,11 +27,14 @@ export function ConversationListItem({
     <button
       className={`conversation-list-item ${selected ? "selected" : ""}`}
       onClick={onClick}
+      disabled={disabled}
+      aria-current={selected || undefined}
+      data-unread={unread || undefined}
     >
       <img
         className="conversation-avatar"
         src={contact.avatar}
-        alt={contact.name}
+        alt=""
       />
 
       <div className="content">
@@ -35,6 +42,7 @@ export function ConversationListItem({
 
         <span>{lastMessage?.text}</span>
       </div>
+      {unread && <span className="unread-count" aria-label="1 mensagem não lida">1</span>}
     </button>
   );
 }

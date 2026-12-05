@@ -1,4 +1,4 @@
-export type MessageType = "text" | "image" | "file" | "audio" | "system";
+export type MessageType = "text" | "image" | "file" | "audio" | "system" | "link";
 
 export interface Contact {
   id: string;
@@ -12,6 +12,7 @@ export interface Message {
   type: MessageType;
   text: string;
   timestamp: string;
+  checks?: 1 | 2;
 }
 
 export interface ConversationPreview {

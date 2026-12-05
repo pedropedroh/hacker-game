@@ -4,9 +4,10 @@ import "./ChatHeader.css";
 
 interface Props {
   contact: Contact;
+  readOnly?: boolean;
 }
 
-export function ChatHeader({ contact }: Props) {
+export function ChatHeader({ contact, readOnly }: Props) {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
@@ -16,12 +17,12 @@ export function ChatHeader({ contact }: Props) {
           className="chat-avatar"
           src={contact.avatar}
           alt={contact.name}
-          onClick={() => setIsOpen(true)}
+          onClick={readOnly ? undefined : () => setIsOpen(true)}
         />
 
         <div className="chat-info">
           <strong>{contact.name}</strong>
-          <span>online</span>
+          {!readOnly && <span>online</span>}
         </div>
       </header>
 

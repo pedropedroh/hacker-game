@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 
 import type { Contact, Conversation } from "../../../../engine/messages/types";
 import { useCutsceneStore } from "../../../../engine/cutscenes/cutsceneStore";
@@ -11,38 +11,38 @@ import { MessageBubble } from "../MessageBubble/MessageBubble";
 interface Props {
   conversation?: Conversation;
   contact?: Contact;
+  readOnlyHeader?: boolean;
+  footer?: ReactNode;
+  emptyText?: string;
+  onOpenLink?(): void;
 }
 
-export function ConversationView({ conversation, contact }: Props) {
+export function ConversationView({ conversation, contact, readOnlyHeader, footer, emptyText = "Selecione uma conversa", onOpenLink }: Props) {
   const messagesRef = useRef<HTMLElement>(null);
 
   const isPlaying = useCutsceneStore((state) => state.isPlaying);
   const isTyping = useCutsceneStore((state) => state.isTyping);
 
   useEffect(() => {
-    if (!isPlaying || !messagesRef.current) {
+    if (!messagesRef.current) {
       return;
     }
 
     const messages = messagesRef.current;
 
-    requestAnimationFrame(() => {
+    const frame = requestAnimationFrame(() => {
       messages.scrollTop = messages.scrollHeight;
     });
-  }, [conversation?.messages.length, isPlaying, isTyping]);
-
-  if (!conversation || !contact) {
-    return (
-      <main className="conversation-view empty">Selecione uma conversa</main>
-    );
-  }
+    return () => cancelAnimationFrame(frame);
+  }, [conversation?.id, conversation?.messages.length, isPlaying, isTyping]);
 
   return (
-    <main className="conversation-view">
-      <ChatHeader contact={contact} />
+    <section className="conversation-view" aria-label={contact?.name ?? "Mensagens"}>
+      {contact && <ChatHeader contact={contact} readOnly={readOnlyHeader} />}
 
-      <section ref={messagesRef} className="messages scrollable">
-        {conversation.messages.map((message, index) => {
+      <section ref={messagesRef} className="messages scrollable" role="log" aria-label="Histórico da conversa">
+        {!conversation && <p className="empty-chat">{emptyText}</p>}
+        {conversation?.messages.map((message, index) => {
           const previous = conversation.messages[index - 1];
 
           const startsGroup = previous?.senderId !== message.senderId;
@@ -52,6 +52,7 @@ export function ConversationView({ conversation, contact }: Props) {
               key={message.id}
               message={message}
               startsGroup={startsGroup}
+              onOpenLink={onOpenLink}
             />
           );
         })}
@@ -64,6 +65,7 @@ export function ConversationView({ conversation, contact }: Props) {
           </div>
         )}
       </section>
-    </main>
+      {footer}
+    </section>
   );
 }
