@@ -12,7 +12,7 @@
 .window.is-focused { border-color: #8499b6; box-shadow: 0 20px 54px #040814a8; }
 .window-header {
   display: flex;
-  flex: 0 0 40px;
+  flex: 0 0 46px;
   align-items: center;
   gap: 8px;
   padding: 0 6px 0 10px;
@@ -22,14 +22,14 @@
   user-select: none;
 }
 
-.window-header .orbit-icon { font-size: 9px; }
-.window-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; font-weight: 650; }
+.window-header .orbit-icon { font-size: 11px; }
+.window-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--ui-body); font-weight: 650; }
 .window-controls { display: flex; align-items: center; height: 100%; gap: 2px; }
 .window-controls button {
   display: grid;
   place-items: center;
-  width: 34px;
-  height: 30px;
+  width: 40px;
+  height: 35px;
   border: 0;
   border-radius: 5px;
   background: transparent;
@@ -40,4 +40,4 @@
 .window-controls button:hover { background: #526079; }
 .window-controls .window-close:hover { background: #963a49; color: white; }
 .window-shell { display: flex; flex-direction: column; width: 100%; height: 100%; }
-.window-content { flex: 1; min-height: 0; overflow: hidden; background: #151f2e; }
+.window-content { flex: 1; min-height: 0; overflow: hidden; background: var(--ui-surface); }

@@ -1,5 +1,5 @@
 .chat-header {
-  flex: 0 0 54px;
+  flex: 0 0 60px;
 
   display: flex;
   align-items: center;
@@ -9,7 +9,7 @@
 
   border-bottom: 1px solid #344359;
 
-  background: #1b293b;
+  background: var(--ui-panel);
 }
 
 .chat-info {
@@ -19,17 +19,17 @@
 
 .chat-info strong {
   color: #eaf1fd;
-  font-size: 13px;
+  font-size: var(--ui-body);
 }
 
 .chat-info span {
-  color: #9e9e9e;
-  font-size: 13px;
+  color: var(--ui-muted);
+  font-size: var(--ui-body);
 }
 
 .chat-avatar {
-  width: 34px;
-  height: 34px;
+  width: 38px;
+  height: 38px;
   flex-shrink: 0;
   border-radius: 50%;
   object-fit: cover;
@@ -55,7 +55,7 @@
   padding: 0;
   border: 1px solid #475b76;
   border-radius: 12px;
-  background: #1b293b;
+  background: var(--ui-panel);
   color: #eaf1fd;
   box-shadow: 0 20px 60px #0008;
 }
@@ -69,7 +69,7 @@
   padding: 5px 8px 5px 13px;
   border-bottom: 1px solid #475b76;
   min-height: 42px;
-  font-size: 13px;
+  font-size: var(--ui-body);
 }
 .image-modal-content {
   display: block;

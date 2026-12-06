@@ -9,12 +9,17 @@
   border: 1px solid #344760;
   border-radius: 4px 10px 10px;
   background: #213148;
-  font-size: 14px;
+  font-size: var(--ui-reading);
   line-height: 1.4;
   overflow-wrap: anywhere;
 }
 .message-row.mine .message-bubble { background: #29443e; border-color: #496c5d; border-radius: 10px 4px 10px 10px; }
 .message-bubble p { white-space: pre-wrap; }
-.message-meta { justify-self: end; display: flex; align-items: center; gap: 7px; color: #bac9db; font-size: 10px; }
+.message-meta { justify-self: end; display: flex; align-items: center; gap: 7px; color: #bac9db; font-size: var(--ui-small); }
 .message-checks { color: #c0f2bd; letter-spacing: -.16em; padding-inline-end: 2px; }
 .message-link { border: 0; background: transparent; color: #c0f2bd; text-decoration: underline; cursor: pointer; text-align: left; }
+
+@container (max-width: 475px) {
+  .message-bubble { font-size: 18px; }
+  .message-meta { font-size: 12px; }
+}

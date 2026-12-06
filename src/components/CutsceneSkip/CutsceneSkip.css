@@ -2,7 +2,7 @@
   position: fixed;
   inset-inline-end: max(12px, env(safe-area-inset-right));
   inset-block-end: max(8px, env(safe-area-inset-bottom));
-  min-height: 36px;
+  min-height: 40px;
   padding: 5px 13px;
   border: 1px solid #516681;
   border-radius: 6px;

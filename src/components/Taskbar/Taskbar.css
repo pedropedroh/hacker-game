@@ -2,7 +2,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  height: 49px;
+  height: 55px;
   min-width: 0;
   padding: 0 12px;
   border-top: 1px solid #ffffff24;
@@ -13,7 +13,7 @@
 .taskbar-apps {
   display: flex;
   min-width: 0;
-  height: 40px;
+  height: 46px;
   align-items: center;
   gap: 5px;
   overflow-x: auto;
@@ -22,7 +22,7 @@
 
 .taskbar button {
   flex: none;
-  height: 34px;
+  height: 39px;
   padding: 4px 9px;
   border: 1px solid transparent;
   border-radius: 5px;
@@ -30,7 +30,7 @@
   color: inherit;
   cursor: pointer;
   font: inherit;
-  font-size: 12px;
+  font-size: 16px;
 }
 
 .taskbar button:hover, .taskbar button[aria-pressed="true"] {
@@ -38,9 +38,9 @@
   border-color: #54617a;
 }
 
-.taskbar-system { flex: none; font-size: 12px; color: #b9c7db; }
+.taskbar-system { flex: none; font-size: 16px; color: #b9c7db; }
 .taskbar-system, .taskbar-apps button { display: flex; align-items: center; gap: 6px; }
-.taskbar .orbit-icon { font-size: 8px; }
+.taskbar .orbit-icon { font-size: 9px; }
 .taskbar-apps button[aria-pressed="true"] { border-bottom-color: #c4f7ab; }
 
 @media (max-width: 480px) {

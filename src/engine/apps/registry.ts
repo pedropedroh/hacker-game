@@ -12,8 +12,8 @@ export const APPS: Record<string, DesktopApp> = {
     title: "Acesso remoto",
     icon: "🖧",
     component: RemoteAccess,
-    defaultWidth: 480,
-    defaultHeight: 360,
+    defaultWidth: 550,
+    defaultHeight: 420,
   },
 
   terminal: {
@@ -32,7 +32,7 @@ export const APPS: Record<string, DesktopApp> = {
     icon: "📁",
     component: Explorer,
 
-    defaultWidth: 900,
+    defaultWidth: 960,
     defaultHeight: 600,
   },
 
@@ -42,7 +42,7 @@ export const APPS: Record<string, DesktopApp> = {
     icon: "💬",
     component: Messages,
 
-    defaultWidth: 900,
+    defaultWidth: 960,
     defaultHeight: 500,
   },
 };

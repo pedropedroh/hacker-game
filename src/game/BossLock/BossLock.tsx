@@ -24,11 +24,11 @@ export function BossLock({ onBack, onSubmit }: Props) {
         <h3>Sessão bloqueada</h3>
         <form onSubmit={submit}>
           <label htmlFor="boss-code">Código da sessão</label>
-          <input id="boss-code" type="password" value={code} onChange={(event) => { setCode(event.target.value); setError(false); }} />
+          <input className="orbit-input" id="boss-code" type="password" value={code} onChange={(event) => { setCode(event.target.value); setError(false); }} />
           {error && <p role="alert">Código incorreto.</p>}
-          <button type="submit" disabled={!code.trim()}>Desbloquear</button>
+          <button className="orbit-control" type="submit" disabled={!code.trim()}>Desbloquear</button>
         </form>
-        <button type="button" onClick={onBack}>Voltar aos computadores</button>
+        <button className="orbit-control" type="button" onClick={onBack}>Voltar aos computadores</button>
       </div>
     </section>
   );

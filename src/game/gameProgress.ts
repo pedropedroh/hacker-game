@@ -2,8 +2,8 @@ import type { DesktopId } from "../content/desktops/desktops";
 import { bossLines, flaviaLines, opening } from "../content/cutscenes/prologue";
 import type { Message } from "../engine/messages/types";
 
-type Scene = "menu" | "opening" | "tutorial" | "flavia" | "silence" | "unread" | "boss" | "handoff" | "phase";
-type State = { scene: Scene; desktopId: DesktopId; remoteConnected: boolean; bossLockOpen: boolean; bossUnlocked: boolean; flavia: Message[]; boss: Message[]; line: number; sent: number };
+type Scene = "menu" | "opening" | "tutorial" | "flavia" | "silence" | "unread" | "boss" | "handoff" | "phase" | "disconnected";
+type State = { scene: Scene; desktopId: DesktopId; bossLockOpen: boolean; bossUnlocked: boolean; flavia: Message[]; boss: Message[]; line: number; sent: number };
 type Action =
   | { type: "start" | "continue" | "open" | "disconnect" | "restart" | "cancelBossLock" | "openBoss" | "returnLocal" }
   | { type: "skip"; timestamp: string }
@@ -11,7 +11,7 @@ type Action =
   | { type: "tick"; timestamp: string }
   | { type: "send"; text: string; timestamp: string };
 
-export const initial: State = { scene: "menu", desktopId: "local", remoteConnected: true, bossLockOpen: false, bossUnlocked: false, flavia: [], boss: [], line: 0, sent: 0 };
+export const initial: State = { scene: "menu", desktopId: "local", bossLockOpen: false, bossUnlocked: false, flavia: [], boss: [], line: 0, sent: 0 };
 const sequences = {
   opening: { lines: opening, next: "tutorial", contact: "flavia" },
   flavia: { lines: flaviaLines, next: "silence", contact: "flavia" },
@@ -34,12 +34,12 @@ export function update(state: State, action: Action): State {
   if (action.type === "start" && state.scene === "menu") return { ...initial, scene: "opening" };
   if (action.type === "open" && state.scene === "unread") return { ...state, scene: "boss", line: 1 };
   if (action.type === "continue" && state.scene === "handoff") return { ...state, scene: "phase" };
-  if (action.type === "restart" && !state.remoteConnected) return initial;
+  if (action.type === "restart" && state.scene === "disconnected") return initial;
   if (action.type === "disconnect" && state.scene === "phase" && state.desktopId === "local") {
-    return { ...state, remoteConnected: false, bossLockOpen: false };
+    return { ...state, scene: "disconnected", bossLockOpen: false };
   }
 
-  if (action.type === "openBoss" && state.scene === "phase" && state.desktopId === "local" && state.remoteConnected) {
+  if (action.type === "openBoss" && state.scene === "phase" && state.desktopId === "local") {
     return state.bossUnlocked
       ? { ...state, desktopId: "boss" }
       : { ...state, bossLockOpen: true };
@@ -53,7 +53,7 @@ export function update(state: State, action: Action): State {
     return { ...state, bossLockOpen: false, bossUnlocked: true, desktopId: "boss" };
   }
 
-  if (action.type === "skip" && state.scene !== "menu" && state.scene !== "phase") {
+  if (action.type === "skip" && state.scene !== "menu" && state.scene !== "phase" && state.scene !== "disconnected") {
     const flaviaReceived = state.flavia.filter((message) => message.senderId === "flavia").length;
     const remainingFlavia = [...opening, ...flaviaLines].slice(flaviaReceived);
     return {

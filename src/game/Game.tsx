@@ -1,4 +1,5 @@
-import { useEffect, useReducer, useState, type FormEvent } from "react";
+import { useEffect, useReducer, useRef, useState, type FormEvent } from "react";
+import { MessageComposer } from "../apps/Messages/components/MessageComposer/MessageComposer";
 import { MessagesLayout } from "../apps/Messages/MessagesLayout";
 import { WindowShell } from "../components/Window/WindowShell";
 import { floquinhoPhoto, floquinhoPhotoDescription, pausesBefore } from "../content/cutscenes/prologue";
@@ -25,6 +26,7 @@ function chat(contact: Contact, messages: Message[]): ConversationPreview {
 export function Game() {
   const [state, dispatch] = useReducer(update, initial);
   const { scene, line } = state;
+  const endHeading = useRef<HTMLHeadingElement>(null);
   const [draft, setDraft] = useState("");
   const [error, setError] = useState(false);
   const bossChat = scene === "boss" || scene === "handoff";
@@ -41,6 +43,10 @@ export function Game() {
     const timer = window.setTimeout(() => dispatch({ type: "tick", timestamp: new Date().toISOString() }), delay);
     return () => window.clearTimeout(timer);
   }, [scene, line]);
+
+  useEffect(() => {
+    if (scene === "disconnected") endHeading.current?.focus();
+  }, [scene]);
 
   function send(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -82,6 +88,18 @@ export function Game() {
     dispatch({ type: "restart" });
   }
 
+  if (scene === "disconnected") {
+    return (
+      <main className="session-ended" aria-labelledby="session-ended-title">
+        <section>
+          <h1 id="session-ended-title" ref={endHeading} tabIndex={-1}>Conexão encerrada</h1>
+          <p>Você encerrou o acesso remoto. A área de trabalho desta sessão foi fechada.</p>
+          <button type="button" className="primary-action" onClick={restart}>Voltar ao menu</button>
+        </section>
+      </main>
+    );
+  }
+
   const overlay = scene !== "phase" && (
     <div className="prologue-desktop" role="dialog" aria-modal="true" aria-label={title}>
       <section className={`window prologue-window ${chatting ? "messenger-window" : "launcher-window"}`}>
@@ -97,7 +115,7 @@ export function Game() {
 
               footer={
                 scene === "handoff" ? (
-                  <div className="prologue-compose">
+                  <div className="message-composer">
                     <button type="button" className="primary-action" onClick={() => dispatch({ type: "continue" })}>
                       Voltar à área de trabalho
                     </button>
@@ -109,14 +127,13 @@ export function Game() {
                       {error && <div className="send-error">Digite “sim” para continuar.</div>}
                     </div>
                   )}
-                  <form className="prologue-compose" onSubmit={send}>
-                    <input aria-label="Mensagem" aria-describedby={scene === "tutorial" ? "send-instructions" : undefined}
-                      placeholder="Digite uma mensagem" disabled={!canSend} value={canSend ? draft : ""}
-                      onChange={(event) => { setDraft(event.target.value); setError(false); }} />
-                    <button className="primary-action" disabled={!canSend || !draft.trim()}>
-                      Enviar <span aria-hidden="true">↑</span>
-                    </button>
-                  </form>
+                  <MessageComposer
+                    enabled={canSend}
+                    draft={draft}
+                    describedBy={scene === "tutorial" ? "send-instructions" : undefined}
+                    onDraftChange={(text) => { setDraft(text); setError(false); }}
+                    onSubmit={send}
+                  />
                 </>
               }
             />
@@ -136,7 +153,6 @@ export function Game() {
       localConversations={conversations}
       bossConversations={[bossConversation]}
       remoteAccess={{
-        connected: state.remoteConnected,
         bossLockOpen: state.bossLockOpen,
         openBoss: () => dispatch({ type: "openBoss" }),
         cancelBossLock: () => dispatch({ type: "cancelBossLock" }),
@@ -146,7 +162,6 @@ export function Game() {
           return true;
         },
         disconnect: () => dispatch({ type: "disconnect" }),
-        restart,
       }}
       overlay={overlay || undefined}
     />

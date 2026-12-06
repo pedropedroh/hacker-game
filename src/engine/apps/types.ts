@@ -4,13 +4,11 @@ import type { ComponentType } from "react";
 import type { AppId } from "./registry";
 
 export interface RemoteAccessControls {
-  connected: boolean;
   bossLockOpen: boolean;
   openBoss(): void;
   cancelBossLock(): void;
   unlockBoss(code: string): boolean;
   disconnect(): void;
-  restart(): void;
 }
 
 export interface DesktopAppProps {

@@ -16,3 +16,36 @@ body {
   color: #eff3ff;
   font-family: "Segoe UI", system-ui, sans-serif;
 }
+
+:root {
+  --ui-text: #eff3ff;
+  --ui-muted: #b8c7dd;
+  --ui-surface: #151f2e;
+  --ui-panel: #1b293b;
+  --ui-border: #40516b;
+  --ui-button: #293a52;
+  --ui-button-hover: #384e6c;
+  --ui-focus: #bcefb4;
+  --ui-small: 0.875rem;
+  --ui-body: 1.0625rem;
+  --ui-title: 1.1875rem;
+  --ui-reading: 1.25rem;
+  --ui-target: 42px;
+}
+
+.orbit-control, .orbit-input {
+  min-width: 0;
+  min-height: var(--ui-target);
+  padding: 6px 10px;
+  border: 1px solid var(--ui-border);
+  border-radius: 6px;
+  color: var(--ui-text);
+  font: inherit;
+}
+
+.orbit-control { background: var(--ui-button); cursor: pointer; }
+.orbit-control:hover:not(:disabled) { background: var(--ui-button-hover); }
+.orbit-input { background: var(--ui-panel); }
+.orbit-input::placeholder { color: var(--ui-muted); }
+.orbit-control:disabled, .orbit-input:disabled { opacity: .65; cursor: default; }
+.orbit-control:focus-visible, .orbit-input:focus-visible { outline: 2px solid var(--ui-focus); outline-offset: 2px; }

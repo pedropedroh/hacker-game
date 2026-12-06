@@ -8,25 +8,13 @@
   height: 100%;
   overflow: auto;
 }
-.boss-lock-body h2 { grid-column: 1 / -1; font-size: 18px; }
-.boss-lock-body h3 { font-size: 15px; }
+.boss-lock-body h2 { grid-column: 1 / -1; font-size: var(--ui-title); }
+.boss-lock-body h3 { font-size: var(--ui-body); }
 .boss-lock-controls, .boss-lock-body form { display: grid; gap: 7px; min-width: 0; }
 .boss-lock-controls { align-content: start; gap: 10px; }
-.boss-lock-body label { color: #c4d3ea; font-size: 13px; }
-.boss-lock-body input, .boss-lock-body button {
-  min-width: 0;
-  border: 1px solid #566883;
-  border-radius: 6px;
-  background: #202e42;
-  padding: 7px;
-  color: #eff3ff;
-  font: inherit;
-  font-size: 13px;
-}
-.boss-lock-body button { cursor: pointer; }
-.boss-lock-body button:disabled { opacity: .65; cursor: default; }
-.boss-lock-body button:hover:not(:disabled) { background: #324663; }
-.boss-lock-body p[role="alert"] { color: #ffc1bc; font-size: 13px; }
+.boss-lock-body label { color: #c4d3ea; font-size: var(--ui-small); }
+.boss-lock-body input, .boss-lock-body button { font-size: var(--ui-body); }
+.boss-lock-body p[role="alert"] { color: #ffc1bc; font-size: var(--ui-small); }
 .boss-lock-photo {
   display: block;
   width: min(100%, 250px, 48dvh);

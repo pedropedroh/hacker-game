@@ -20,8 +20,8 @@
   background: #101826b0;
 }
 
-.desktop-session-label { color: #b9c7db; font-size: 12px; }
-.desktop-session-header h1 { font-size: 19px; }
+.desktop-session-label { color: #b9c7db; font-size: 14px; }
+.desktop-session-header h1 { font-size: 23px; }
 .desktop-surface { position: relative; min-height: 0; overflow: hidden; }
 
 .desktop .desktop-icons {
@@ -39,7 +39,7 @@
   padding: 14px;
   background: #10151f;
   color: #bdf57d;
-  font: 14px/1.6 ui-monospace, monospace;
+  font: var(--ui-body)/1.55 ui-monospace, monospace;
 }
 
 .desktop-session-header {
@@ -61,8 +61,8 @@
   color: inherit;
   cursor: pointer;
   font: inherit;
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .desktop-session-label { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
-.desktop-session-label .orbit-icon { font-size: 7px; }
+.desktop-session-label .orbit-icon { font-size: 9px; }

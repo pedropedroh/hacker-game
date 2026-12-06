@@ -30,15 +30,15 @@ export function Explorer({ desktopId }: DesktopAppProps) {
   return (
     <section className="file-explorer" aria-label="Explorador de arquivos">
       <nav className="explorer-path" aria-label="Caminho atual">
-        <button type="button" onClick={() => openFolder()} disabled={!folder}>Pastas</button>
-        {folder && <button type="button" onClick={() => openFolder(folder)} disabled={!file}>{folder}</button>}
+        <button className="orbit-control" type="button" onClick={() => openFolder()} disabled={!folder}>Pastas</button>
+        {folder && <button className="orbit-control" type="button" onClick={() => openFolder(folder)} disabled={!file}>{folder}</button>}
         {file && <span>{file.name}</span>}
       </nav>
       <div className="explorer-body">
         <nav aria-label="Pastas">
           {Object.keys(availableFolders).map((name) => (
-            <button type="button" key={name} aria-current={folder === name || undefined} onClick={() => openFolder(name)}>
-              <AppIcon kind="explorer" /> {name}
+            <button className="orbit-control" type="button" key={name} aria-current={folder === name || undefined} onClick={() => openFolder(name)}>
+              <AppIcon kind="explorer" /> <span className="explorer-folder-name">{name}</span>
             </button>
           ))}
         </nav>
@@ -50,11 +50,11 @@ export function Explorer({ desktopId }: DesktopAppProps) {
               <ul>
                 {folder ? availableFolders[folder].map((entry) => (
                   <li key={entry.name}>
-                    <button type="button" onClick={() => setFile(entry)}>{entry.name}<small>Documento de texto</small></button>
+                    <button className="orbit-control" type="button" onClick={() => setFile(entry)}>{entry.name}<small>Documento de texto</small></button>
                   </li>
                 )) : Object.keys(availableFolders).map((name) => (
                   <li key={name}>
-                    <button type="button" onClick={() => openFolder(name)}><AppIcon kind="explorer" /> {name}</button>
+                    <button className="orbit-control" type="button" onClick={() => openFolder(name)}><AppIcon kind="explorer" /> <span className="explorer-folder-name">{name}</span></button>
                   </li>
                 ))}
               </ul>

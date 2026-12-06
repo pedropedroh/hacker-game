@@ -6,6 +6,7 @@ import { useCutsceneStore } from "../../../../engine/cutscenes/cutsceneStore";
 import "./ConversationView.css";
 
 import { ChatHeader } from "../ChatHeader/ChatHeader";
+import { MessageComposer } from "../MessageComposer/MessageComposer";
 import { MessageBubble } from "../MessageBubble/MessageBubble";
 
 interface Props {
@@ -67,7 +68,7 @@ export function ConversationView({ conversation, contact, readOnlyHeader, footer
           </div>
         )}
       </section>
-      {footer}
+      <div className="conversation-footer">{footer ?? <MessageComposer />}</div>
     </section>
   );
 }

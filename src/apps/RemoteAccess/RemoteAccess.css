@@ -5,8 +5,8 @@
   height: 100%;
   overflow: auto;
   padding: 14px;
-  background: #141f2e;
-  color: #eff3ff;
+  background: var(--ui-surface);
+  color: var(--ui-text);
 }
 
 .remote-access-session {
@@ -16,31 +16,19 @@
   justify-content: space-between;
   gap: 8px;
   padding: 12px;
-  border: 1px solid #43546d;
+  border: 1px solid var(--ui-border);
   border-radius: 7px;
-  background: #202d41;
+  background: var(--ui-panel);
 }
 
-.remote-access h2 { font-size: 16px; }
-.remote-access h3 { font-size: 13px; color: #cbd8e9; }
-.remote-access p { margin-top: 4px; color: #bac8dd; font-size: 13px; }
+.remote-access h2 { font-size: var(--ui-title); }
+.remote-access h3 { font-size: var(--ui-body); color: #cbd8e9; }
+.remote-access p { margin-top: 4px; color: #bac8dd; font-size: var(--ui-body); }
 .remote-access p[data-connected] { display: flex; align-items: center; gap: 6px; }
 .remote-access p[data-connected]::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #a6b6cc; }
 .remote-access p[data-connected="true"]::before { background: #bcefb4; }
 
-.remote-access button {
-  justify-self: start;
-  padding: 7px 10px;
-  border: 1px solid #596982;
-  border-radius: 6px;
-  background: #293a52;
-  color: inherit;
-  cursor: pointer;
-  font: inherit;
-  font-size: 13px;
-}
-
-.remote-access button:hover { background: #384e6c; }
+.remote-access button { justify-self: start; flex: none; font-size: var(--ui-body); }
 .remote-access-resources { display: grid; gap: 8px; }
 .remote-access-resources ul { display: grid; gap: 6px; list-style: none; }
 .remote-access-resources li {
@@ -52,8 +40,8 @@
   border-radius: 6px;
   background: #1d2a3d;
 }
-.remote-access-resources .orbit-icon { font-size: 9px; }
-.remote-device { display: grid; flex: 1; min-width: 0; gap: 2px; font-size: 13px; }
-.remote-device small { color: #bcefb4; }
+.remote-access-resources .orbit-icon { font-size: 11px; }
+.remote-device { display: grid; flex: 1; min-width: 0; gap: 2px; overflow-wrap: anywhere; font-size: var(--ui-body); }
+.remote-device small { color: var(--ui-focus); font-size: var(--ui-small); }
 .remote-device-unavailable small { color: #b3c1d4; }
 .remote-device-unavailable .orbit-icon { opacity: .65; }
