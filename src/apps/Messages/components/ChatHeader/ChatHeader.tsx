@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef } from "react";
 import type { Contact } from "../../../../engine/messages/types";
 import "./ChatHeader.css";
 
@@ -8,17 +8,22 @@ interface Props {
 }
 
 export function ChatHeader({ contact, readOnly }: Props) {
-  const [isOpen, setIsOpen] = useState(false);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const avatar = <img className="chat-avatar" src={contact.avatar} alt="" />;
 
   return (
     <>
       <header className="chat-header">
-        <img
-          className="chat-avatar"
-          src={contact.avatar}
-          alt={contact.name}
-          onClick={readOnly ? undefined : () => setIsOpen(true)}
-        />
+        {readOnly ? avatar : (
+          <button
+            type="button"
+            className="chat-avatar-button"
+            aria-label={`Ampliar foto de ${contact.name}`}
+            onClick={() => dialog.current?.showModal()}
+          >
+            {avatar}
+          </button>
+        )}
 
         <div className="chat-info">
           <strong>{contact.name}</strong>
@@ -26,26 +31,32 @@ export function ChatHeader({ contact, readOnly }: Props) {
         </div>
       </header>
 
-      {isOpen && (
-        <div className="image-modal" onClick={() => setIsOpen(false)}>
-          <div
-            className="image-modal-container"
-            onClick={(e) => e.stopPropagation()}
-          >
+      {!readOnly && (
+        <dialog
+          ref={dialog}
+          className="image-modal"
+          aria-label={`Foto de ${contact.name}`}
+          onClick={(event) => {
+            if (event.target === event.currentTarget) event.currentTarget.close();
+          }}
+        >
+          <header className="image-modal-header">
+            <strong>{contact.name}</strong>
             <button
+              type="button"
               className="image-modal-close"
-              onClick={() => setIsOpen(false)}
+              aria-label="Fechar foto"
+              onClick={() => dialog.current?.close()}
             >
-              ✕
+              ×
             </button>
-
-            <img
-              src={contact.avatar}
-              alt={contact.name}
-              className="image-modal-content"
-            />
-          </div>
-        </div>
+          </header>
+          <img
+            src={contact.avatar}
+            alt={contact.avatarDescription ?? `Foto de perfil de ${contact.name}`}
+            className="image-modal-content"
+          />
+        </dialog>
       )}
     </>
   );

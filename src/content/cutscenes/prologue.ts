@@ -48,7 +48,7 @@ export const bossLines = [
   "vamos reiniciar o sistema",
   "estamos instalando um novo muito mais inteligente",
   "ebaaa! : ))",
-  "pode clicar nesse link que eu vou te enviar e ai apertar em desconectar?",
+  "abre o programa Acesso remoto no seu desktop e clica em Desconectar, pode ser?",
   "é um segundinho só",
   "plis",
   "você arrasa! gênio! um dia quero ser que nem você <3",
@@ -61,3 +61,6 @@ export const pausesBefore: Record<string, number> = {
   "enfim, você deve estar com seus problemas": 2900,
   "é isso… vou sumir de vez": 2400,
 };
+
+export const floquinhoPhoto = import.meta.env.BASE_URL + "avatars/floquinho.png";
+export const floquinhoPhotoDescription = "Cachorro em uma festa com balões, um bolo com vela de número 5 e as letras FLOQUINHO na parede.";

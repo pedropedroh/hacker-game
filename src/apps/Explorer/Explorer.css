@@ -1,0 +1,17 @@
+.file-explorer { display: flex; flex-direction: column; height: 100%; color: #edf3fd; background: #151f2f; container-type: inline-size; }
+.file-explorer button { padding: 5px 7px; border: 1px solid transparent; border-radius: 5px; background: transparent; color: inherit; text-align: left; font: inherit; cursor: pointer; }
+.file-explorer button:disabled { cursor: default; }
+.file-explorer button:hover:not(:disabled), .file-explorer button[aria-current] { background: #2c405a; border-color: #526983; }
+.explorer-path { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 7px 10px; background: #202f44; border-bottom: 1px solid #344359; font-size: 12px; }
+.explorer-path span { padding-inline-start: 6px; color: #c1d0e4; }
+.explorer-body { display: grid; grid-template-columns: 134px minmax(0, 1fr); min-height: 0; flex: 1; }
+.explorer-body nav { display: grid; align-content: start; gap: 4px; padding: 8px 5px; background: #1a283a; border-right: 1px solid #344359; overflow: auto; font-size: 12px; }
+.explorer-body nav button, .explorer-files li button { display: flex; align-items: center; gap: 7px; }
+.explorer-body .orbit-icon { font-size: 8px; }
+.explorer-files { overflow: auto; padding: 13px; }
+.explorer-files h2 { margin-bottom: 8px; font-size: 15px; }
+.explorer-files p { color: #bdcde3; font-size: 13px; line-height: 1.5; }
+.explorer-files ul { display: grid; gap: 3px; list-style: none; }
+.explorer-files li button { width: 100%; flex-wrap: wrap; overflow-wrap: anywhere; font-size: 13px; }
+.explorer-files li small { margin-left: auto; color: #acbed5; }
+@container (max-width: 460px) { .explorer-body { grid-template-columns: 106px minmax(0, 1fr); } .explorer-files li small { display: none; } }

@@ -1,34 +1,21 @@
 .desktop-icon {
-  width: 72px;
-
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 7px;
+  width: 86px;
+  min-height: 78px;
+  padding: 7px 3px;
+  border: 1px solid transparent;
+  border-radius: 8px;
   background: transparent;
-  border: none;
-
-  color: white;
-
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-
+  color: #eff5ff;
+  font-family: inherit;
+  line-height: 1.25;
+  font-size: 12px;
+  text-shadow: 0 1px 4px #000;
   cursor: pointer;
 }
 
-.desktop-icon-image {
-  width: 48px;
-  height: 48px;
-
-  border-radius: 8px;
-
-  background: rgba(255,255,255,.15);
-
-  display: flex;
-  justify-content: center;
-  align-items: center;
-
-  font-size: 24px;
-}
-
-.desktop-icon:hover {
-  background: rgba(255,255,255,.08);
-}
+.desktop-icon .orbit-icon { font-size: 17px; }
+.desktop-icon:hover { background: #d3e4ff14; border-color: #b4c8e72e; }

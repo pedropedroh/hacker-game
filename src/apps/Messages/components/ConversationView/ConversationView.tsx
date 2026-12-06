@@ -15,9 +15,10 @@ interface Props {
   footer?: ReactNode;
   emptyText?: string;
   onOpenLink?(): void;
+  viewerId?: string;
 }
 
-export function ConversationView({ conversation, contact, readOnlyHeader, footer, emptyText = "Selecione uma conversa", onOpenLink }: Props) {
+export function ConversationView({ conversation, contact, readOnlyHeader, footer, emptyText = "Selecione uma conversa", onOpenLink, viewerId }: Props) {
   const messagesRef = useRef<HTMLElement>(null);
 
   const isPlaying = useCutsceneStore((state) => state.isPlaying);
@@ -53,6 +54,7 @@ export function ConversationView({ conversation, contact, readOnlyHeader, footer
               message={message}
               startsGroup={startsGroup}
               onOpenLink={onOpenLink}
+              viewerId={viewerId}
             />
           );
         })}

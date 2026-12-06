@@ -1,15 +1,15 @@
 .chat-header {
-  height: 72px;
+  flex: 0 0 54px;
 
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 10px;
 
-  padding: 0 20px;
+  padding: 0 12px;
 
-  border-bottom: 1px solid #363636;
+  border-bottom: 1px solid #344359;
 
-  background: #202020;
+  background: #1b293b;
 }
 
 .chat-info {
@@ -18,7 +18,8 @@
 }
 
 .chat-info strong {
-  color: white;
+  color: #eaf1fd;
+  font-size: 13px;
 }
 
 .chat-info span {
@@ -27,68 +28,65 @@
 }
 
 .chat-avatar {
-  width: 48px;
-  height: 48px;
+  width: 34px;
+  height: 34px;
   flex-shrink: 0;
   border-radius: 50%;
   object-fit: cover;
   overflow: hidden;
+  display: block;
+}
+
+.chat-avatar-button {
+  flex: none;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
   cursor: pointer;
 }
 
 .image-modal {
   position: fixed;
   inset: 0;
+  margin: auto;
+  max-width: none;
+  max-height: none;
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid #475b76;
+  border-radius: 12px;
+  background: #1b293b;
+  color: #eaf1fd;
+  box-shadow: 0 20px 60px #0008;
+}
 
+.image-modal::backdrop { background: #050810cc; backdrop-filter: blur(4px); }
+.image-modal-header {
   display: flex;
   align-items: center;
-  justify-content: center;
-
-  background: rgba(0, 0, 0, 0.75);
-  backdrop-filter: blur(4px);
-
-  z-index: 9999;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 5px 8px 5px 13px;
+  border-bottom: 1px solid #475b76;
+  min-height: 42px;
+  font-size: 13px;
 }
-
-.image-modal-container {
-  position: relative;
-}
-
 .image-modal-content {
   display: block;
-
-  max-width: 80vw;
-  max-height: 80vh;
-
-  border-radius: 12px;
-
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  width: min(640px, 87vw, calc(88dvh - 44px));
+  height: auto;
 }
-
 .image-modal-close {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-
-  width: 36px;
-  height: 36px;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  border: none;
-  border-radius: 50%;
-
-  background: rgba(0, 0, 0, 0.55);
-  color: white;
-
-  font-size: 18px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: inherit;
+  font-size: 21px;
   cursor: pointer;
-
-  transition: background 0.2s;
 }
-
-.image-modal-close:hover {
-  background: rgba(0, 0, 0, 0.8);
-}
+.image-modal-close:hover { background: #344762; }

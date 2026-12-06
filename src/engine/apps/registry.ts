@@ -1,11 +1,21 @@
 import { Explorer } from "../../apps/Explorer/Explorer";
 import { Messages } from "../../apps/Messages/Messages";
+import { RemoteAccess } from "../../apps/RemoteAccess/RemoteAccess";
 import { Terminal } from "../../apps/Terminal/Terminal";
 import type { DesktopApp } from "./types";
 
 export type AppId = keyof typeof APPS;
 
 export const APPS: Record<string, DesktopApp> = {
+  remoteAccess: {
+    id: "remoteAccess",
+    title: "Acesso remoto",
+    icon: "🖧",
+    component: RemoteAccess,
+    defaultWidth: 480,
+    defaultHeight: 360,
+  },
+
   terminal: {
     id: "terminal",
     title: "Terminal",
@@ -18,7 +28,7 @@ export const APPS: Record<string, DesktopApp> = {
 
   explorer: {
     id: "explorer",
-    title: "Explorer",
+    title: "Arquivos",
     icon: "📁",
     component: Explorer,
 
@@ -28,7 +38,7 @@ export const APPS: Record<string, DesktopApp> = {
 
   messages: {
     id: "messages",
-    title: "Messages",
+    title: "Mensagens",
     icon: "💬",
     component: Messages,
 

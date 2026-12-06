@@ -1,32 +1,19 @@
 .messages-app {
-  display: flex;
-  flex: 1;
+  display: grid;
+  grid-template-columns: clamp(108px, 31%, 310px) minmax(0, 1fr);
+  width: 100%;
   height: 100%;
   min-height: 0;
-  background: #1f1f1f;
+  container-type: inline-size;
+  color: #eaf1fd;
+  background: #141e2d;
 }
 
-.scrollable {
-  scrollbar-width: thin;
-  scrollbar-color: #4f4f4f transparent;
-}
+.messages-app .scrollable { scrollbar-width: thin; scrollbar-color: #52677f transparent; }
+.messages-app :focus-visible { outline: 2px solid #bcefb4; outline-offset: -2px; }
 
-.scrollable::-webkit-scrollbar {
-  width: 8px;
-}
-
-.scrollable::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-.scrollable::-webkit-scrollbar-thumb {
-  background: #4f4f4f;
-  border-radius: 999px;
-  border: 2px solid transparent;
-  background-clip: content-box;
-}
-
-.scrollable::-webkit-scrollbar-thumb:hover {
-  background: #666;
-  background-clip: content-box;
+@container (max-width: 475px) {
+  .messages-app .conversation-list-item { gap: 5px; padding-inline: 6px; }
+  .messages-app .conversation-avatar { display: none; }
+  .messages-app .conversation-list-item strong { white-space: normal; overflow-wrap: anywhere; }
 }

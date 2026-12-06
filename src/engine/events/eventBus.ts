@@ -1,6 +1,9 @@
+import type { DesktopId } from "../../content/desktops/desktops";
+
 export type GameEvent = {
   type: "app.opened";
   appId: string;
+  desktopId?: DesktopId;
 };
 
 type EventListener = (event: GameEvent) => void;

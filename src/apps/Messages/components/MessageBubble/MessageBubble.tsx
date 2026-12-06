@@ -6,10 +6,11 @@ interface Props {
 
   startsGroup: boolean;
   onOpenLink?(): void;
+  viewerId?: string;
 }
 
-export function MessageBubble({ message, startsGroup, onOpenLink }: Props) {
-  const isMine = message.senderId === "player";
+export function MessageBubble({ message, startsGroup, onOpenLink, viewerId = "player" }: Props) {
+  const isMine = message.senderId === viewerId;
 
   return (
     <article
@@ -20,17 +21,19 @@ export function MessageBubble({ message, startsGroup, onOpenLink }: Props) {
           <button className="message-link" onClick={onOpenLink}>{message.text} ↗</button>
         ) : <p>{message.text}</p>}
 
-        <time>
-          {new Date(message.timestamp).toLocaleTimeString([], {
-            hour: "2-digit",
-            minute: "2-digit",
-          })}
-        </time>
-        {message.checks && (
-          <span className="message-checks" role="img" aria-label={message.checks === 2 ? "Enviada e recebida" : "Enviada"}>
-            {message.checks === 2 ? "✓✓" : "✓"}
-          </span>
-        )}
+        <div className="message-meta">
+          <time dateTime={message.timestamp}>
+            {new Date(message.timestamp).toLocaleTimeString([], {
+              hour: "2-digit",
+              minute: "2-digit",
+            })}
+          </time>
+          {message.checks && (
+            <span className="message-checks" role="img" aria-label={message.checks === 2 ? "Enviada e recebida" : "Enviada"}>
+              {message.checks === 2 ? "✓✓" : "✓"}
+            </span>
+          )}
+        </div>
       </div>
     </article>
   );

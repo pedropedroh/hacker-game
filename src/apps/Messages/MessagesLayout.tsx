@@ -12,6 +12,7 @@ interface Props {
   unreadId?: string;
   footer?: ReactNode;
   onOpenLink?(): void;
+  viewerId?: string;
 }
 
 export function MessagesLayout({
@@ -22,6 +23,7 @@ export function MessagesLayout({
   unreadId,
   footer,
   onOpenLink,
+  viewerId,
 }: Props) {
   const selected = conversations.find(({ conversation }) => conversation.id === selectedConversationId);
 
@@ -34,7 +36,7 @@ export function MessagesLayout({
         locked={locked}
         enabledId={unreadId}
         unreadId={unreadId}
-        title={locked ? "Conversas" : undefined}
+        title="Conversas"
       />
       <ConversationView
         conversation={selected?.conversation}
@@ -43,6 +45,7 @@ export function MessagesLayout({
         emptyText={locked ? "Aguardando novas mensagens…" : undefined}
         footer={footer}
         onOpenLink={onOpenLink}
+        viewerId={viewerId}
       />
     </div>
   );

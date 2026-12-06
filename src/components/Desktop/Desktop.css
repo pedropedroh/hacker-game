@@ -1,17 +1,68 @@
 .desktop {
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
   width: 100%;
   height: 100%;
-
-  position: relative;
-
-  background: #1b2431;
   overflow: hidden;
+  color: #eff3ff;
+  color-scheme: dark;
+  background: radial-gradient(ellipse at 75% 15%, #344b65, transparent 60%), #172435;
 }
 
-.desktop-icons {
+.desktop[data-desktop="boss"] {
+  background: radial-gradient(ellipse at 75% 15%, #504150, transparent 62%), #29263a;
+}
+
+.desktop-session-header {
+  padding: 11px 16px;
+  border-bottom: 1px solid #ffffff24;
+  background: #101826b0;
+}
+
+.desktop-session-label { color: #b9c7db; font-size: 12px; }
+.desktop-session-header h1 { font-size: 19px; }
+.desktop-surface { position: relative; min-height: 0; overflow: hidden; }
+
+.desktop .desktop-icons {
   display: flex;
-  flex-direction: column;
-  gap: 12px;
-
-  padding: 16px;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 14px;
 }
+
+
+.desktop :focus-visible { outline: 2px solid #bdf57d; outline-offset: 2px; }
+.desktop-terminal {
+  height: 100%;
+  overflow: auto;
+  padding: 14px;
+  background: #10151f;
+  color: #bdf57d;
+  font: 14px/1.6 ui-monospace, monospace;
+}
+
+.desktop-session-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0 10px;
+  align-items: center;
+}
+
+.desktop-session-label, .desktop-session-header h1 { grid-column: 1; }
+
+.desktop-back {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  padding: 7px 10px;
+  border: 1px solid #64758d;
+  border-radius: 6px;
+  background: #25344a;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+}
+
+.desktop-session-label { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.desktop-session-label .orbit-icon { font-size: 7px; }

@@ -1,0 +1,29 @@
+.orbit-icon {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 2.6em;
+  height: 2.6em;
+  background: linear-gradient(150deg, #3b506b, #243146);
+  color: #dbe9ff;
+  border: 1px solid #ffffff30;
+  border-radius: .62em;
+  box-shadow: inset 0 1px #ffffff17, 0 4px 9px #0003;
+}
+.orbit-icon i { position: relative; display: block; width: 1.24em; height: .9em; }
+.orbit-icon i::before, .orbit-icon i::after { position: absolute; content: ""; }
+.orbit-icon[data-icon="messages"] { background: linear-gradient(150deg, #366c69, #234944); color: #c6f8dc; }
+.orbit-icon[data-icon="messages"] i { border: .1em solid currentColor; border-radius: .27em; }
+.orbit-icon[data-icon="messages"] i::before { left: .12em; bottom: -.22em; width: .24em; height: .24em; border-left: .1em solid; transform: skewY(-35deg); }
+.orbit-icon[data-icon="messages"] i::after { inset: .28em .17em auto; height: .08em; background: currentColor; box-shadow: 0 .18em currentColor; }
+.orbit-icon[data-icon="explorer"] { background: linear-gradient(150deg, #7b5d39, #52402e); color: #ffde9b; }
+.orbit-icon[data-icon="explorer"] i { height: .74em; border-radius: .12em; background: currentColor; }
+.orbit-icon[data-icon="explorer"] i::before { top: -.17em; left: 0; width: .5em; height: .3em; border-radius: .12em; background: currentColor; }
+.orbit-icon[data-icon="terminal"] i { border: .1em solid currentColor; border-radius: .16em; }
+.orbit-icon[data-icon="terminal"] i::before { top: .16em; left: .11em; width: .25em; height: .25em; border-top: .1em solid; border-right: .1em solid; transform: rotate(45deg); }
+.orbit-icon[data-icon="terminal"] i::after { right: .12em; bottom: .14em; width: .3em; border-bottom: .1em solid; }
+.orbit-icon[data-icon="remoteAccess"] { background: linear-gradient(150deg, #494b88, #35375f); color: #ddd9ff; }
+.orbit-icon[data-icon="remoteAccess"] i { width: 1em; height: .65em; border: .1em solid; border-radius: .13em; transform: translate(-.14em, -.12em); }
+.orbit-icon[data-icon="remoteAccess"] i::after { top: .25em; left: .3em; width: .82em; height: .52em; border: .1em solid; border-radius: .13em; background: #414477; }
+.orbit-icon[data-icon="orbit"] { background: #263f36; color: #c4f7ab; }
+.orbit-icon[data-icon="orbit"] i { width: .82em; height: .82em; border: .11em solid; transform: rotate(45deg); }

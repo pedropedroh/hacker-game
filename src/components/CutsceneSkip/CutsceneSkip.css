@@ -1,0 +1,15 @@
+.cutscene-skip {
+  position: fixed;
+  inset-inline-end: max(12px, env(safe-area-inset-right));
+  inset-block-end: max(8px, env(safe-area-inset-bottom));
+  min-height: 36px;
+  padding: 5px 13px;
+  border: 1px solid #516681;
+  border-radius: 6px;
+  background: #273850;
+  color: #edf3fd;
+  font: inherit;
+  cursor: pointer;
+}
+.cutscene-skip:hover { background: #354b67; }
+.cutscene-skip span { margin-inline-start: 4px; color: #c1edaf; }

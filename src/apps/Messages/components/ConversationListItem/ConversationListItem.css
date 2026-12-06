@@ -1,35 +1,27 @@
-.content {
-  flex: 1;
-
-  overflow: hidden;
-
+.conversation-list-item {
+  width: 100%;
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  min-height: 54px;
+  padding: 7px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
 }
-
-.content strong {
-  color: white;
-
-  margin-bottom: 4px;
-}
-
-.content span {
-  color: #9d9d9d;
-
-  white-space: nowrap;
-
-  overflow: hidden;
-
-  text-overflow: ellipsis;
-}
-
-.conversation-avatar {
-  width: 52px;
-  height: 52px;
-
-  border-radius: 50%;
-
-  object-fit: cover;
-
-  flex-shrink: 0;
-}
+.conversation-list-item:hover:not(:disabled) { background: #293c54; }
+.conversation-list-item:disabled { cursor: default; }
+.conversation-list-item.selected { background: #2b405a; border-color: #4c6381; }
+.conversation-list-item[data-unread] { background: #243c39; border-color: #58776c; }
+.conversation-list-item .content { flex: 1; min-width: 0; display: grid; gap: 3px; }
+.conversation-list-item strong, .conversation-list-item .content span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.conversation-list-item strong { font-size: 12px; }
+.conversation-list-item .content span { color: #b1c0d6; font-size: 12px; }
+.conversation-avatar { width: 34px; height: 34px; flex: none; border-radius: 50%; object-fit: cover; }
+.unread-count { flex: none; padding: 2px 6px; border-radius: 20px; background: #c0f2bd; color: #172d28; font-size: 11px; font-weight: 700; animation: unread-pulse 1.5s ease-in-out infinite alternate; }
+@keyframes unread-pulse { to { box-shadow: 0 0 0 3px #c0f2bd55; } }
+@media (prefers-reduced-motion: reduce) { .unread-count { animation: none; } }

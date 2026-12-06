@@ -4,6 +4,7 @@ export interface Contact {
   id: string;
   name: string;
   avatar: string;
+  avatarDescription?: string;
 }
 
 export interface Message {

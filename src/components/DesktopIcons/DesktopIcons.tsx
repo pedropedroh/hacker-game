@@ -1,11 +1,12 @@
-import { APPS } from "../../engine/apps/registry";
+import { desktops, type DesktopId } from "../../content/desktops/desktops";
+import { getApp } from "../../engine/apps/registry";
 import { DesktopIcon } from "../DesktopIcon/DesktopIcon";
 
-export function DesktopIcons() {
+export function DesktopIcons({ desktopId }: { desktopId: DesktopId }) {
   return (
-    <div className="desktop-icons">
-      {Object.values(APPS).map((app) => (
-        <DesktopIcon key={app.id} app={app} />
+    <div className="desktop-icons" aria-label="Aplicativos">
+      {desktops[desktopId].apps.map((appId) => (
+        <DesktopIcon key={appId} app={getApp(appId)} desktopId={desktopId} />
       ))}
     </div>
   );
