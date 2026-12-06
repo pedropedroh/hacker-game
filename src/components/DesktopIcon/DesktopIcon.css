@@ -3,8 +3,8 @@
   justify-items: center;
   align-content: start;
   gap: 7px;
-  width: 112px;
-  min-height: 92px;
+  width: 96px;
+  min-height: 80px;
   padding: 7px 3px;
   border: 1px solid transparent;
   border-radius: 8px;
@@ -17,5 +17,5 @@
   cursor: pointer;
 }
 
-.desktop-icon .orbit-icon { font-size: 20px; }
+.desktop-icon .orbit-icon { font-size: 17px; }
 .desktop-icon:hover { background: #d3e4ff14; border-color: #b4c8e72e; }

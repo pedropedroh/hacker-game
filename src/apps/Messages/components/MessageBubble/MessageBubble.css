@@ -9,7 +9,7 @@
   border: 1px solid #344760;
   border-radius: 4px 10px 10px;
   background: #213148;
-  font-size: var(--ui-reading);
+  font-size: var(--ui-body);
   line-height: 1.4;
   overflow-wrap: anywhere;
 }
@@ -17,8 +17,8 @@
 .message-bubble p { white-space: pre-wrap; }
 .message-meta { justify-self: end; display: flex; align-items: center; gap: 7px; color: #bac9db; font-size: var(--ui-small); }
 .message-checks { color: #c0f2bd; letter-spacing: -.16em; padding-inline-end: 2px; }
-.message-link { border: 0; background: transparent; color: #c0f2bd; text-decoration: underline; cursor: pointer; text-align: left; }
+.message-link { border: 0; background: transparent; color: #c0f2bd; font: inherit; text-decoration: underline; cursor: pointer; text-align: left; }
 
 @container (max-width: 475px) {
-  .message-bubble { font-size: var(--ui-body); }
+  .message-bubble { font-size: var(--ui-label); }
 }

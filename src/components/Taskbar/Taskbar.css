@@ -2,7 +2,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  height: 55px;
+  height: 49px;
   min-width: 0;
   padding: 0 12px;
   border-top: 1px solid #ffffff24;
@@ -13,7 +13,7 @@
 .taskbar-apps {
   display: flex;
   min-width: 0;
-  height: 46px;
+  height: 42px;
   align-items: center;
   gap: 5px;
   overflow-x: auto;
@@ -22,7 +22,7 @@
 
 .taskbar button {
   flex: none;
-  height: 39px;
+  height: 36px;
   padding: 4px 9px;
   border: 1px solid transparent;
   border-radius: 5px;

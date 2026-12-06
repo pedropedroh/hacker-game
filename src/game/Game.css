@@ -35,12 +35,12 @@
   box-shadow: 0 28px 88px #060a12a0;
 }
 
-.launcher-window { width: min(500px, calc(100% - 28px)); max-height: calc(100% - 20px); }
-.messenger-window { width: min(1140px, calc(100% - 46px)); height: min(760px, calc(100% - 116px)); }
+.launcher-window { width: min(440px, calc(100% - 28px)); max-height: calc(100% - 20px); }
+.messenger-window { width: min(900px, calc(100% - 46px)); height: min(560px, calc(100% - 116px)); }
 
 .prologue-window .window-header {
   display: flex;
-  flex: 0 0 46px;
+  flex: 0 0 40px;
   cursor: default;
   align-items: center;
   gap: 9px;
