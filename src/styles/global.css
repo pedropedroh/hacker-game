@@ -26,10 +26,11 @@ body {
   --ui-button: #293a52;
   --ui-button-hover: #384e6c;
   --ui-focus: #bcefb4;
-  --ui-small: 0.875rem;
-  --ui-body: 1.0625rem;
-  --ui-title: 1.1875rem;
-  --ui-reading: 1.25rem;
+  --ui-small: 0.8125rem;
+  --ui-label: 0.9375rem;
+  --ui-body: 1rem;
+  --ui-title: 1.125rem;
+  --ui-reading: 1.125rem;
   --ui-target: 42px;
 }
 

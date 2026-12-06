@@ -20,6 +20,5 @@
 .message-link { border: 0; background: transparent; color: #c0f2bd; text-decoration: underline; cursor: pointer; text-align: left; }
 
 @container (max-width: 475px) {
-  .message-bubble { font-size: 18px; }
-  .message-meta { font-size: 12px; }
+  .message-bubble { font-size: var(--ui-body); }
 }

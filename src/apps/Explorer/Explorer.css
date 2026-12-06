@@ -48,7 +48,7 @@
 .explorer-body .orbit-icon { font-size: 9px; }
 .explorer-files { min-width: 0; overflow: hidden auto; padding: 14px; overflow-wrap: anywhere; }
 .explorer-files h2 { margin-bottom: 8px; font-size: var(--ui-title); }
-.explorer-files p { color: var(--ui-muted); font-size: var(--ui-body); line-height: 1.5; }
+.explorer-files p { color: var(--ui-muted); font-size: var(--ui-reading); line-height: 1.5; }
 .explorer-files ul { display: grid; gap: 4px; list-style: none; }
 .explorer-files li button { width: 100%; flex-wrap: wrap; font-size: var(--ui-body); }
 .explorer-files li small { margin-left: auto; color: var(--ui-muted); font-size: var(--ui-small); }

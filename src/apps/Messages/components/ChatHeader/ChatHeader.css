@@ -24,7 +24,7 @@
 
 .chat-info span {
   color: var(--ui-muted);
-  font-size: var(--ui-body);
+  font-size: var(--ui-small);
 }
 
 .chat-avatar {

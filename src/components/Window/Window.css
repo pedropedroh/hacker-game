@@ -23,7 +23,7 @@
 }
 
 .window-header .orbit-icon { font-size: 11px; }
-.window-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--ui-body); font-weight: 650; }
+.window-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--ui-label); font-weight: 650; }
 .window-controls { display: flex; align-items: center; height: 100%; gap: 2px; }
 .window-controls button {
   display: grid;

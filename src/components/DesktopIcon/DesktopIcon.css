@@ -12,7 +12,7 @@
   color: #eff5ff;
   font-family: inherit;
   line-height: 1.25;
-  font-size: 17px;
+  font-size: var(--ui-label);
   text-shadow: 0 1px 4px #000;
   cursor: pointer;
 }
